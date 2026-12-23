@@ -33,6 +33,20 @@
   font-display: swap;
   src: url('fonts/noto-sans-jp-700.woff2') format('woff2');
 }
+/* 「研究事件」で使う追加の漢字。本文と同じ Noto Sans JP の可変フォント。 */
+@font-face {
+  font-family: 'Noto Sans JP Extra';
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/noto-sans-jp-kenkyu.woff2') format('woff2');
+  unicode-range:
+    U+3056, U+4EEE, U+4FC3, U+5230, U+5BE9, U+5C55, U+5EFA, U+5F80,
+    U+6311, U+6355, U+6357, U+6388, U+63B2, U+6559, U+6613, U+6669,
+    U+666E, U+666F, U+6905, U+6CE8, U+706F, U+7248, U+753A, U+7D19,
+    U+7D75, U+7FCC, U+8107, U+8857, U+8DB3, U+8ECA, U+8F29, U+9054,
+    U+964D, U+96E3;
+}
 /* 基本設定とページ本体 */
 :root {
   --ink: #1a1714;
@@ -47,7 +61,7 @@
   --mid: #e8d5a3;
   --bar: 62px;
   --latin: Cinzel, Georgia, serif;
-  --gothic: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+  --gothic: 'Noto Sans JP', 'Noto Sans JP Extra', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
   color-scheme: light;
   scroll-padding-top: calc(var(--bar) + 8px);
   scrollbar-gutter: stable;
@@ -738,6 +752,11 @@ li::marker {
 [data-card='kenkyu'] img,
 [data-card='vtb'] img {
   object-fit: contain;
+}
+[data-card='kenkyu'] .thumb img {
+  /* タイトル画面の下部に出るクリア履歴を一覧に表示しない。 */
+  transform: scale(1.11);
+  transform-origin: center top;
 }
 [data-card='kenkyu'] .thumb {
   background: #070710;
@@ -2433,6 +2452,9 @@ footer .wrap {
   aspect-ratio: 6/5;
   height: auto;
   background: #f5f3ee;
+}
+.kenkyu .illustrations.n2 .photo img {
+  aspect-ratio: 16 / 9;
 }
 .rta .illustrations.n2 .photo img,
 .rta .illustrations.n2 .demo {

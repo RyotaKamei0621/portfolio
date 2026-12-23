@@ -9,7 +9,7 @@
 - [About Me](https://ryotakamei0621.github.io/portfolio/#about) — 所属、研究テーマ、資格、主な実績
 - [Research](https://ryotakamei0621.github.io/portfolio/#research) — 上肢の日常動作想起の判別に向けた基礎的検討、第13回日本BMI研究会での口頭発表
 - [Works](https://ryotakamei0621.github.io/portfolio/#works) — [自律ゲーム実況AITuber「アスカ」](https://ryotakamei0621.github.io/portfolio/#work-asca)、[NTTドコモ インターンシップ](https://ryotakamei0621.github.io/portfolio/#work-docomo)、[InnerRank](https://ryotakamei0621.github.io/portfolio/#work-inner)
-- [Other Works](https://ryotakamei0621.github.io/portfolio/#more) — ゲーム、会話型AITuber、画像処理ツール、解説動画など
+- [Other Works](https://ryotakamei0621.github.io/portfolio/#more) — [一人称ホラーゲーム「研究事件」](https://ryotakamei0621.github.io/portfolio/#work-kenkyu)、会話型AITuber、画像処理ツール、解説動画など
 - [Contact](https://ryotakamei0621.github.io/portfolio/#contact) — 連絡先
 
 ## ファイル構成

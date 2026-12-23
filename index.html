@@ -527,15 +527,17 @@
             <article data-card="kenkyu">
               <div class="thumb">
                 <img
-                  src="assets/works/kenkyu-i1.webp"
-                  alt="ホラーゲーム「研究事件」"
+                  src="assets/works/kenkyu/title.jpg"
+                  width="1280"
+                  height="720"
+                  alt="「研究事件」のタイトル画面。夜の大学の廊下に人影が立つ"
                   decoding="async"
                   loading="lazy"
                 />
               </div>
               <div class="entry">
                 <h3>ホラーゲーム「研究事件」</h3>
-                <p>研究室の探索とPCでの謎解きをつないだ一人称ホラー。会話や行動によって結末が分岐します。</p>
+                <p>廊下で足音がしても、計測中は振り向けない。夜の研究室で脳波を測る一人称ホラー。</p>
                 <button
                   type="button"
                   class="action"
@@ -2359,12 +2361,12 @@
         </section></div
     ></template>
     <!-- 作品詳細  #work-kenkyu -->
-    <template id="t-kenkyu" data-label="その他の作品"
-      ><div class="read kenkyu">
+    <template id="t-kenkyu" data-label="その他の作品">
+      <div class="read kenkyu">
         <h2 id="detail-title">ホラーゲーム「研究事件」</h2>
-        <p class="dmeta">2026年3月 制作開始</p>
+        <p class="dmeta">2026年3月 制作開始　／　開発中</p>
         <p class="lede">
-          夜の大学研究室が舞台の一人称ホラーゲームです。研究室を歩いて手がかりを見つけ、机のPCでパズルを解き、迫ってくる霊から逃げます。会話の選択や探索中の行動によって、結末が分かれるように設計しました。
+          夜の研究室で脳波を測る大学院生が、4日間の実験と探索を通じて、7年前に先輩が残した研究の謎を追います。自分の研究テーマである「運動想起」を、操作と演出に取り入れました。
         </p>
         <dl class="role">
           <div>
@@ -2375,387 +2377,194 @@
             <dt>使用技術</dt>
             <dd>Unity、C#、VRoid Studio、Blender、Photoshop</dd>
           </div>
+          <div>
+            <dt>進捗</dt>
+            <dd>
+              2026年12月時点で4日分のシナリオを実装。3つの結末すべてを自動操作で確認しました。
+            </dd>
+          </div>
         </dl>
         <section class="part case0">
-          <h3 id="kenkyu0" tabindex="-1">探索中の研究室から、机のPCを操作する</h3>
+          <h3 id="kenkyu0" tabindex="-1">計測を続けるか、音の正体を確かめるか</h3>
           <p>
-            プレイヤーが机のPCに近づくと、視点が画面に寄り、移動の操作からPCの操作に切り替わります。作業を終えると視点が戻り、その場から再び研究室を歩けます。3D空間の移動と2D画面での操作を、カメラの動きでつなぎました。
+            普段はマウスで周囲を見渡せます。ところが、脳波の計測中にマウスを動かすと、体が動いたと判定され、その試行は無効になります。そこで、マウスから手を離している間に、廊下の足音や椅子のきしみが聞こえるようにしました。
           </p>
-          <div class="illustrations n1">
-            <figure class="demo-frame">
-              <div class="player">
-                <video
-                  class="demo"
-                  controls
-                  playsinline
-                  preload="none"
+          <div class="illustrations n2">
+            <figure class="photo">
+              <button type="button" class="detail-zoom" data-photo="kenkyu-lab" aria-label="画像を拡大「夜の研究室。自分の席で計測を始める」">
+                <img
+                  src="assets/works/kenkyu/lab.jpg"
                   width="1280"
                   height="720"
-                  aria-label="研究室を歩き、モニターに近づいてPCを操作するまで"
-                  src="assets/works/kenkyu-v1.mp4"
-                  poster="assets/works/kenkyu-v1.jpg"
-                >
-                  動画の再生には対応ブラウザが必要です。</video
-                ><button
-                  type="button"
-                  class="launch"
-                  aria-label="研究室を歩き、モニターに近づいてPCを操作するまでを再生"
-                >
-                  <span
-                    ><svg
-                      aria-hidden="true"
-                      class="ico"
-                      viewBox="0 0 18 18"
-                      width="18"
-                      height="18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="m6 4 8 5-8 5z" /></svg
-                  ></span>
-                </button>
-              </div>
-              <figcaption>
-                <span>研究室を歩き、モニターに近づいてPCを操作するまで</span><time>0:09</time>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="part case1">
-          <h3 id="kenkyu1" tabindex="-1">物語の進行と、その場の出来事を分けて管理</h3>
-          <p>
-            例えば、同じ研究室でも、何日目かによって起きる出来事が変わります。一方、同じ日でも、目の前のPCを調べたか、会話が終わったかによって次に受け付ける操作は違います。
-          </p>
-          <p>
-            そこで、物語全体の進行をSP、各場面の細かな進行をminiStoryPhaseで管理しました。イベントごとの処理は専用のEventControllerに分け、対応する場面で呼び出します。
-          </p>
-          <div class="illustrations n1">
-            <figure class="photo">
-              <button
-                type="button"
-                class="detail-zoom"
-                aria-label="ゲーム全体の進行に応じて、その日のイベント処理を呼び出すコードを拡大"
-                data-photo="kenkyu-i2"
-              >
-                <img
-                  src="assets/works/kenkyu-i2.webp"
-                  width="1224"
-                  height="744"
-                  alt="ゲーム全体の進行に応じて、その日のイベント処理を呼び出すコード"
+                  alt="長机にモニターが並ぶ、夜の大学の研究室"
                   decoding="async"
-                /><svg
-                  aria-hidden="true"
-                  class="ico"
-                  viewBox="0 0 18 18"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
                 </svg>
               </button>
-              <figcaption>ゲーム全体の進行に応じて、その日のイベント処理を呼び出すコード</figcaption>
+              <figcaption>夜の研究室。自分の席で計測を始める</figcaption>
+            </figure>
+            <figure class="photo">
+              <button type="button" class="detail-zoom" data-photo="kenkyu-cue" aria-label="画像を拡大「右手の動きを思い浮かべる合図。Dキーを長押し」">
+                <img
+                  src="assets/works/kenkyu/cue.jpg"
+                  width="1280"
+                  height="720"
+                  alt="ゲーム内の計測画面。電極の配置図と波形の横に右向きの矢印が点灯している"
+                  decoding="async"
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
+                </svg>
+              </button>
+              <figcaption>右手の動きを思い浮かべる合図。Dキーを長押し</figcaption>
+            </figure>
+          </div>
+          <p>
+            主人公が毎晩行うのは、脳波でコンピューターを操作するシステム（BCI）の動作確認です。手足を動かす様子を頭の中で思い描く「運動想起」を、矢印に合わせてキーを押し続ける操作で表現しました。
+          </p>
+        </section>
+        <section class="part case1">
+          <h3 id="kenkyu1" tabindex="-1">毎晩の手順を覚えると、異変に気づく</h3>
+          <p>
+            画面上の赤い電極を長押ししてジェルを入れ、緑に変わったら指を離します。ジェルを入れすぎて隣の電極とつながると、拭き取ってやり直しです。
+          </p>
+          <p>
+            2日目は、プレイヤーが電極の色に気を取られている間に、モニター脇の脳波キャップの置き台がこちらを向きます。
+          </p>
+          <div class="illustrations n2">
+            <figure class="photo">
+              <button type="button" class="detail-zoom" data-photo="kenkyu-first-night" aria-label="画像を拡大「1日目。電極の準備が終わったところ」">
+                <img
+                  src="assets/works/kenkyu/first-night.jpg"
+                  width="1280"
+                  height="720"
+                  alt="計測画面の電極がすべて緑色になり、左端に頭の形をした置き台の後ろ側が見える"
+                  decoding="async"
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
+                </svg>
+              </button>
+              <figcaption>1日目。電極の準備が終わったところ</figcaption>
+            </figure>
+            <figure class="photo">
+              <button type="button" class="detail-zoom" data-photo="kenkyu-second-night" aria-label="画像を拡大「2日目。電極を調整する間に現れる左端の顔」">
+                <img
+                  src="assets/works/kenkyu/second-night.jpg"
+                  width="1280"
+                  height="720"
+                  alt="電極の調整を促すモニターの横で、置き台がこちらを向いている"
+                  decoding="async"
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
+                </svg>
+              </button>
+              <figcaption>2日目。電極を調整する間に現れる左端の顔</figcaption>
             </figure>
           </div>
         </section>
         <section class="part case2">
-          <h3 id="kenkyu2" tabindex="-1">問題をCSVから組み立てる3Dパズル</h3>
+          <h3 id="kenkyu2" tabindex="-1">帰り道に歩調を合わせてくる人影</h3>
           <p>
-            脳のネットワークをイメージした立体型のライツアウトです。どこに点を置くか、どの点どうしを結ぶかをCSVに記述し、問題のIDに応じてUnityで読み込みます。
-          </p>
-          <p>
-            初日と2日目で同じ処理を使い、データを変えることで異なる配置の問題を作りました。問題を追加するときも、配置を定義したファイルから調整できます。
+            大学に向かう道に、不審者への注意を呼びかける貼り紙を置きました。その夜の帰り道で、貼り紙と同じ服装の人物が後ろをついてきます。
           </p>
           <div class="illustrations n2">
             <figure class="photo">
-              <button
-                type="button"
-                class="detail-zoom"
-                aria-label="初日。点と線を定義したデータとゲーム画面を拡大"
-                data-photo="kenkyu-i3"
-              >
+              <button type="button" class="detail-zoom" data-photo="kenkyu-poster" aria-label="画像を拡大「行き道で目にする町内の掲示板」">
                 <img
-                  src="assets/works/kenkyu-i3.webp"
-                  width="1740"
-                  height="739"
-                  alt="初日。点と線を定義したデータとゲーム画面"
+                  src="assets/works/kenkyu/poster.jpg"
+                  width="1280"
+                  height="720"
+                  alt="街灯の下にある掲示板に、フードをかぶった人の絵が貼られている"
                   decoding="async"
-                /><svg
-                  aria-hidden="true"
-                  class="ico"
-                  viewBox="0 0 18 18"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
                 </svg>
               </button>
-              <figcaption>初日。点と線を定義したデータとゲーム画面</figcaption>
+              <figcaption>行き道で目にする町内の掲示板</figcaption>
             </figure>
             <figure class="photo">
-              <button
-                type="button"
-                class="detail-zoom"
-                aria-label="2日目。配置を変えた別の問題を拡大"
-                data-photo="kenkyu-i4"
-              >
+              <button type="button" class="detail-zoom" data-photo="kenkyu-footsteps" aria-label="画像を拡大「帰り道で振り向いたときの光景」">
                 <img
-                  src="assets/works/kenkyu-i4.webp"
-                  width="1740"
-                  height="744"
-                  alt="2日目。配置を変えた別の問題"
+                  src="assets/works/kenkyu/footsteps.jpg"
+                  width="1280"
+                  height="720"
+                  alt="夜の歩道を振り返ると、街灯の下に黒い服の人物が立っている"
                   decoding="async"
-                /><svg
-                  aria-hidden="true"
-                  class="ico"
-                  viewBox="0 0 18 18"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
                 </svg>
               </button>
-              <figcaption>2日目。配置を変えた別の問題</figcaption>
+              <figcaption>帰り道で振り向いたときの光景</figcaption>
             </figure>
           </div>
+          <p>
+            当初、この人物は反対車線を往復するだけでした。1日目を自分でプレイした後、こちらが止まれば止まり、走れば走り、近づくと距離を取るように変更しました。わざと立ち止まったり引き返したりして、本当についてきているのかを確かめられます。
+          </p>
         </section>
         <section class="part case3">
-          <h3 id="kenkyu3" tabindex="-1">研究室の机を避けて追いかけるキャラクター</h3>
+          <h3 id="kenkyu3" tabindex="-1">手がかりを見逃しても、推理は続く</h3>
           <p>
-            VRoid
-            Studioで作ったキャラクターをBlenderで調整し、Unityに取り込みました。追跡場面では、机や棚があるため、プレイヤーとの直線上を進むと障害物にぶつかります。NavMeshで通行可能な範囲を設定し、机の間を回り込んで追跡させます。
+            先輩のPCを調べそびれても、ホワイトボードの書き込みや計測記録から同じ謎を解けるようにしました。読んだ資料や気づいた異変は、研究ノートに自動で記録されます。プレイヤーが選んだ計測条件や教授への返答によって、物語は3つの結末に分かれます。
           </p>
-          <div class="illustrations n2">
-            <figure class="photo">
-              <button
-                type="button"
-                class="detail-zoom"
-                aria-label="VRoid Studioでのキャラクター制作を拡大"
-                data-photo="kenkyu-i5"
-              >
-                <img
-                  src="assets/works/kenkyu-i5.webp"
-                  width="1740"
-                  height="1039"
-                  alt="VRoid Studioでのキャラクター制作"
-                  decoding="async"
-                /><svg
-                  aria-hidden="true"
-                  class="ico"
-                  viewBox="0 0 18 18"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
-                </svg>
-              </button>
-              <figcaption>VRoid Studioでのキャラクター制作</figcaption>
-            </figure>
-            <figure class="photo">
-              <button
-                type="button"
-                class="detail-zoom"
-                aria-label="研究室内でキャラクターが歩ける領域を拡大"
-                data-photo="kenkyu-i6"
-              >
-                <img
-                  src="assets/works/kenkyu-i6.webp"
-                  width="1740"
-                  height="1039"
-                  alt="研究室内でキャラクターが歩ける領域"
-                  decoding="async"
-                /><svg
-                  aria-hidden="true"
-                  class="ico"
-                  viewBox="0 0 18 18"
-                  width="18"
-                  height="18"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
-                </svg>
-              </button>
-              <figcaption>研究室内でキャラクターが歩ける領域</figcaption>
-            </figure>
-          </div>
         </section>
         <section class="part case4">
-          <h3 id="kenkyu4" tabindex="-1">プレイヤーの操作と恐怖演出のタイミング</h3>
+          <h3 id="kenkyu4" tabindex="-1">操作と再開地点の見直し</h3>
           <p>
-            PCの砂嵐、停電後に隣の席だけが光る場面、振り返った先に霊がいる場面を実装しました。見せたい瞬間に視線が外れないよう、演出の間だけ操作を止め、終わったら操作を返します。
+            1日目のテストプレイをもとに、マウスを止めると視点も止まるように調整しました。操作方法は初めて使う場面で案内し、一時停止中にも見返せます。
           </p>
-          <p class="note">
-            以下の4本には、画面の明滅や突然の出現、追跡の演出があります。再生ボタンを押すと始まります。
+          <p>
+            翌日の展開を左右する選択と、場面ごとの進行を分けて管理し、場面が切り替わるたびに自動保存します。追跡中に捕まっても、直前の作業をやり直すことなく、逃げ始めるところから再挑戦できます。
           </p>
           <div class="illustrations n2">
-            <figure class="demo-frame">
-              <div class="player">
-                <video
-                  class="demo"
-                  controls
-                  playsinline
-                  preload="none"
+            <figure class="photo">
+              <button type="button" class="detail-zoom" data-photo="kenkyu-controls" aria-label="画像を拡大「一時停止中にも開ける操作一覧」">
+                <img
+                  src="assets/works/kenkyu/controls.jpg"
                   width="1280"
                   height="720"
-                  aria-label="PCの画面に走る砂嵐"
-                  src="assets/works/kenkyu-v2.mp4"
-                  poster="assets/works/kenkyu-v2.jpg"
-                >
-                  動画の再生には対応ブラウザが必要です。</video
-                ><button type="button" class="launch" aria-label="PCの画面に走る砂嵐を再生">
-                  <span
-                    ><svg
-                      aria-hidden="true"
-                      class="ico"
-                      viewBox="0 0 18 18"
-                      width="18"
-                      height="18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="m6 4 8 5-8 5z" /></svg
-                  ></span>
-                </button>
-              </div>
-              <figcaption><span>PCの画面に走る砂嵐</span><time>0:10</time></figcaption>
+                  alt="移動や視点操作、計測中に使うキーが並ぶ操作方法の画面"
+                  decoding="async"
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
+                </svg>
+              </button>
+              <figcaption>一時停止中にも開ける操作一覧</figcaption>
             </figure>
-            <figure class="demo-frame">
-              <div class="player">
-                <video
-                  class="demo"
-                  controls
-                  playsinline
-                  preload="none"
+            <figure class="photo">
+              <button type="button" class="detail-zoom" data-photo="kenkyu-save" aria-label="画像を拡大「進行状況を日数と場所で示すセーブ画面」">
+                <img
+                  src="assets/works/kenkyu/save.jpg"
                   width="1280"
                   height="720"
-                  aria-label="停電後、隣の席だけが青白く光る"
-                  src="assets/works/kenkyu-v3.mp4"
-                  poster="assets/works/kenkyu-v3.jpg"
-                >
-                  動画の再生には対応ブラウザが必要です。</video
-                ><button type="button" class="launch" aria-label="停電後、隣の席だけが青白く光るを再生">
-                  <span
-                    ><svg
-                      aria-hidden="true"
-                      class="ico"
-                      viewBox="0 0 18 18"
-                      width="18"
-                      height="18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="m6 4 8 5-8 5z" /></svg
-                  ></span>
-                </button>
-              </div>
-              <figcaption><span>停電後、隣の席だけが青白く光る</span><time>0:09</time></figcaption>
+                  alt="ゲーム内の場所と日付、保存時の画面を確認できるセーブ一覧"
+                  decoding="async"
+                />
+                <svg aria-hidden="true" class="ico" viewBox="0 0 18 18" width="18" height="18" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12.4 12.4 16 16M8 5v6M5 8h6 M14 8a6 6 0 1 0-12 0 6 6 0 1 0 12 0Z" />
+                </svg>
+              </button>
+              <figcaption>進行状況を日数と場所で示すセーブ画面</figcaption>
             </figure>
           </div>
-          <div class="illustrations n2">
-            <figure class="demo-frame">
-              <div class="player">
-                <video
-                  class="demo"
-                  controls
-                  playsinline
-                  preload="none"
-                  width="1280"
-                  height="720"
-                  aria-label="振り返ると霊が現れる"
-                  src="assets/works/kenkyu-v4.mp4"
-                  poster="assets/works/kenkyu-v4.jpg"
-                >
-                  動画の再生には対応ブラウザが必要です。</video
-                ><button type="button" class="launch" aria-label="振り返ると霊が現れるを再生">
-                  <span
-                    ><svg
-                      aria-hidden="true"
-                      class="ico"
-                      viewBox="0 0 18 18"
-                      width="18"
-                      height="18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="m6 4 8 5-8 5z" /></svg
-                  ></span>
-                </button>
-              </div>
-              <figcaption><span>振り返ると霊が現れる</span><time>0:08</time></figcaption>
-            </figure>
-            <figure class="demo-frame">
-              <div class="player">
-                <video
-                  class="demo"
-                  controls
-                  playsinline
-                  preload="none"
-                  width="1280"
-                  height="720"
-                  aria-label="研究室内での追跡と襲撃"
-                  src="assets/works/kenkyu-v5.mp4"
-                  poster="assets/works/kenkyu-v5.jpg"
-                >
-                  動画の再生には対応ブラウザが必要です。</video
-                ><button type="button" class="launch" aria-label="研究室内での追跡と襲撃を再生">
-                  <span
-                    ><svg
-                      aria-hidden="true"
-                      class="ico"
-                      viewBox="0 0 18 18"
-                      width="18"
-                      height="18"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="m6 4 8 5-8 5z" /></svg
-                  ></span>
-                </button>
-              </div>
-              <figcaption><span>研究室内での追跡と襲撃</span><time>0:13</time></figcaption>
-            </figure>
-          </div>
+          <p class="note">画像はUnity Editorで実行した開発中のゲーム画面です。人物や建物には仮のモデルを使用しています。今後は2日目以降も通してプレイし、計測の長さや追跡の難易度を調整します。</p>
         </section>
-      </div></template
-    >
+      </div>
+    </template>
     <!-- 作品詳細  #work-aituber -->
     <template id="t-aituber" data-label="その他の作品"
       ><div class="read aituber">
@@ -3652,7 +3461,7 @@ flashColor = color(255, 0, 0, 150);</code></pre>
             </figure>
           </div>
           <p>
-            「研究事件」では、黒や白にピンク、緑、黄色などを配した複数の画像を細かく分割しました。これらを使い、研究室のPCが突然砂嵐に切り替わる演出を作りました。
+            「研究事件」の試作時には、黒や白にピンク、緑、黄色などを配した複数の画像を細かく分割しました。これらを使い、研究室のPCが突然砂嵐に切り替わる演出を作りました。
           </p>
           <p class="note">次の映像には画面の明滅があります。</p>
           <div class="illustrations n1">
@@ -3665,12 +3474,12 @@ flashColor = color(255, 0, 0, 150);</code></pre>
                   preload="none"
                   width="1280"
                   height="720"
-                  aria-label="「研究事件」でPCの画面が乱れる場面"
+                  aria-label="「研究事件」試作版の砂嵐の演出"
                   src="assets/works/pic-v2.mp4"
                   poster="assets/works/pic-v2.jpg"
                 >
                   動画の再生には対応ブラウザが必要です。</video
-                ><button type="button" class="launch" aria-label="「研究事件」でPCの画面が乱れる場面を再生">
+                ><button type="button" class="launch" aria-label="「研究事件」試作版の砂嵐の演出を再生">
                   <span
                     ><svg
                       aria-hidden="true"
@@ -3688,7 +3497,7 @@ flashColor = color(255, 0, 0, 150);</code></pre>
                   ></span>
                 </button>
               </div>
-              <figcaption><span>「研究事件」でPCの画面が乱れる場面</span><time>0:08</time></figcaption>
+              <figcaption><span>「研究事件」試作版の砂嵐の演出</span><time>0:08</time></figcaption>
             </figure>
           </div>
         </section>
