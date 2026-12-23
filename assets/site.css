@@ -41,11 +41,11 @@
   font-display: swap;
   src: url('fonts/noto-sans-jp-kenkyu.woff2') format('woff2');
   unicode-range:
-    U+3056, U+4EEE, U+4FC3, U+5230, U+5BE9, U+5C55, U+5EFA, U+5F80,
-    U+6311, U+6355, U+6357, U+6388, U+63B2, U+6559, U+6613, U+6669,
-    U+666E, U+666F, U+6905, U+6CE8, U+706F, U+7248, U+753A, U+7D19,
-    U+7D75, U+7FCC, U+8107, U+8857, U+8DB3, U+8ECA, U+8F29, U+9054,
-    U+964D, U+96E3;
+    U+3056, U+4EEE, U+4FC3, U+5230, U+5237, U+5BE9, U+5C55, U+5C64,
+    U+5EFA, U+5F80, U+6311, U+6355, U+6357, U+6388, U+63B2, U+6559,
+    U+6613, U+6669, U+666E, U+666F, U+6750, U+6905, U+6CE8, U+6D88,
+    U+706F, U+7248, U+753A, U+7D19, U+7D75, U+7FCC, U+8107, U+8857,
+    U+8DB3, U+8ECA, U+8F29, U+9054, U+964D, U+96E3;
 }
 /* 基本設定とページ本体 */
 :root {
@@ -2452,6 +2452,125 @@ footer .wrap {
   aspect-ratio: 6/5;
   height: auto;
   background: #f5f3ee;
+}
+/* 「研究事件」では大フェーズの一つを、その中の操作に展開する。 */
+.kenkyu code {
+  font: 0.94em Menlo, Consolas, monospace;
+  color: #624712;
+}
+.read .phase-map {
+  margin: 18px 0 15px;
+  line-height: 1.6;
+}
+.phase-map figcaption,
+.phase-detail p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  text-align: left;
+  margin: 0 0 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.phase-map b {
+  font-size: 14px;
+  color: var(--deep);
+}
+.phase-map ol {
+  --gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  list-style: none;
+  padding: 0;
+}
+.phase-map li {
+  position: relative;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+.phase-map span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+.phase-map > ol li {
+  padding: 9px 0 10px;
+  background: #f6f5f2;
+}
+.phase-map > ol .phase-focus {
+  background: #f8edcf;
+  box-shadow: inset 0 0 0 1px #c6a760;
+}
+.phase-map .phase-focus span {
+  color: var(--deep);
+  font-weight: 700;
+}
+.phase-map li + li::before {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: var(--gap);
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--deep);
+}
+.phase-detail {
+  position: relative;
+  margin-top: 16px;
+  padding: 12px 16px 15px;
+  background: #fcfaf4;
+  border: 1px solid var(--mid);
+}
+.phase-detail::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 17px;
+  border-left: 1px solid #b89543;
+}
+@media (max-width: 620px) {
+  .phase-map ol {
+    --gap: 18px;
+    grid-template-columns: 1fr 1.35fr 1fr;
+  }
+  .phase-map li {
+    font-size: 13px;
+  }
+  .phase-map > ol li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .phase-detail {
+    padding: 10px 12px 12px;
+  }
+  .phase-detail ol {
+    grid-template-columns: 1fr;
+  }
+  .phase-detail li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .phase-detail span {
+    margin: 0;
+  }
+  .phase-detail li + li::before {
+    content: '↓';
+    top: auto;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    line-height: var(--gap);
+  }
 }
 .kenkyu .illustrations.n2 .photo img {
   aspect-ratio: 16 / 9;
